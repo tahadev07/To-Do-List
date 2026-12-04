@@ -11,6 +11,11 @@
       <h3>Todo List</h3>
 
       <div class="input-group">
+        <div class="tabs">
+        <button class="tab-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="tab-btn" onclick="setFilter('active', this)">Active</button>
+        <button class="tab-btn" onclick="setFilter('completed', this)">Completed</button>
+        </div>
         <input id="title" placeholder="Title" />
         <input id="desc" placeholder="Description" />
         <button class="add" onclick="add()">Add</button>

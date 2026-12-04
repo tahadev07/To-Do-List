@@ -2,6 +2,8 @@ let todos = JSON.parse(localStorage.getItem("todos")) || [];
 
 let editIndex = null;
 
+let currentFilter = "all";
+
 const saveToStorage = () => {
   localStorage.setItem("todos", JSON.stringify(todos));
 };
@@ -16,7 +18,7 @@ const add = () => {
 
   if (!title) return;
 
-  if (editIndex !== null) {
+  if (editIndex !== null) { 
     todos[editIndex].title = title;
     todos[editIndex].desc = desc;
     editIndex = null;
@@ -66,11 +68,22 @@ function toggleStatus(index) {
   render();
 }
 
+const setFilter = (filter, btn) => {
+  currentFilter = filter;
+  document
+    .querySelectorAll(".tab-btn")
+    .forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+};
+
 function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
 
   todos.forEach((todo, i) => {
+    if (currentFilter === "active" && todo.status) return;
+    if (currentFilter === "completed" && !todo.status) return;
     const li = document.createElement("li");
     const infoContainer = document.createElement("div");
     const titleSpan = document.createElement("span");
@@ -112,4 +125,4 @@ function render() {
   });
 }
 
-render();
+render(); 

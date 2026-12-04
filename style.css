@@ -1,6 +1,8 @@
 body {
   margin: 0;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,7 +14,9 @@ body {
   background: #fff;
   padding: 20px;
   border-radius: 12px;
-  width: 340px;
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
@@ -86,6 +90,8 @@ li {
   flex-direction: column;
   cursor: pointer;
   flex-grow: 1;
+  min-width: 0;
+  word-break: break-word;
 }
 
 .todo-title {
@@ -143,3 +149,52 @@ li {
   font-size: 12px;
   line-height: 1;
 } 
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px;
+  background: #eee;
+  color: #333;
+  font-size: 13px;
+  font-weight: bold;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.tab-btn.active {
+  background: #667eea;
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 15px;
+  }
+
+  ul {
+    max-height: 45vh;
+  }
+
+  .tab-btn {
+    font-size: 12px;
+    padding: 7px 4px;
+  }
+}
+@keyframes todoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+li {
+  animation: todoFadeIn 0.22s ease forwards;
+}
